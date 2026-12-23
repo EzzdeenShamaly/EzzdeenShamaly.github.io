@@ -149,9 +149,8 @@ nav .links a:hover{background:var(--soft);color:var(--ink)}
 .proj:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .proj.hide{display:none}
 .stage{position:relative;height:300px;background:var(--c1);overflow:hidden;display:flex;justify-content:center;align-items:flex-end;padding-top:34px}
-.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 55%),radial-gradient(circle at 90% 100%,var(--c2),transparent 60%)}
 .phones{position:relative;display:flex;align-items:flex-end;direction:ltr}
-.phones img{width:132px;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:20px;border:4px solid #0f172a;background:#0f172a;box-shadow:0 20px 40px -12px rgba(0,0,0,.45);transition:transform .4s}
+.phones img{width:132px;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:20px;border:4px solid #0a0d10;background:#0a0d10;box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:transform .4s}
 .phones img:nth-child(1){transform:translate(26px,40px) rotate(-8deg);z-index:1}
 .phones img:nth-child(2){width:150px;transform:translateY(18px);z-index:2}
 .phones img:nth-child(3){transform:translate(-26px,40px) rotate(8deg);z-index:1}
@@ -177,6 +176,8 @@ nav .links a:hover{background:var(--soft);color:var(--ink)}
 .foot{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .store{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;transition:.2s}
 .store:hover{background:#1e293b}
+.more{display:inline-flex;align-items:center;font-weight:700;font-size:14px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);transition:.2s}
+.more:hover{background:var(--soft);border-color:var(--soft)}
 .store svg{width:16px;height:16px}
 .note{font-size:13.5px;color:var(--muted);font-weight:600}
 .proj.wide{grid-column:1/-1;flex-direction:row}
@@ -214,6 +215,8 @@ nav .links a:hover{background:var(--soft);color:var(--ink)}
 .sk .chips{margin:0}
 .sk .chip{font-size:13.5px;padding:6px 12px;border-radius:10px;background:var(--surface)}
 .certs{display:grid;gap:10px}
+.certs.row{grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.certs.row{grid-template-columns:1fr}}
 .cert{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:14.5px}
 .cert small{display:block;color:var(--muted);font-weight:500;font-size:13px}
 .cert .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fff7ed;color:#c2410c;flex:none;font-size:15px;font-weight:800}
@@ -237,6 +240,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rv.in{opacity:1;transform:none}
 .proj.rv.in:hover{transform:translateY(-6px)}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rv{opacity:1;transform:none}}
+.me{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.me h2{font-size:clamp(30px,4vw,44px)}
+.me .txt p{margin:0 0 16px;font-size:18px;color:var(--ink-2);line-height:1.75}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:28px 0 0}
+.facts div{border-top:1px solid var(--line);padding:14px 0}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-weight:600}
+@media (max-width:900px){.me{grid-template-columns:1fr;gap:20px}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -249,6 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a href="#services"><span lang="en">Services</span><span lang="ar">الخدمات</span></a>
         <a href="#work"><span lang="en">Work</span><span lang="ar">أعمالي</span></a>
         <a href="#process"><span lang="en">Process</span><span lang="ar">طريقة العمل</span></a>
+        <a href="#me"><span lang="en">About</span><span lang="ar">من أنا</span></a>
         <a href="#about"><span lang="en">Experience</span><span lang="ar">الخبرة</span></a>
       </div>
       <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
@@ -268,8 +281,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </h1>
       <p class="role"><span lang="en">Hi, I'm <b>Ezzdeen Shamaly</b>, a Flutter developer from Gaza.</span><span lang="ar">أهلاً، أنا <b>عزالدين شمالي</b>، مطوّر Flutter من غزة.</span></p>
       <p class="pitch">
-        <span lang="en">From the first screen to Google Play and the App Store: clean code, real tests, and a release that gets approved the first time.</span>
-        <span lang="ar">من أول شاشة حتى Google Play و App Store: كود نظيف، واختبارات حقيقية، ونشر يُقبل من المتجر.</span>
+        <span lang="en">From the first screen to Google Play and the App Store: clean code, real tests, and a release I follow until the store approves it.</span>
+        <span lang="ar">من أول شاشة حتى Google Play و App Store: كود نظيف، واختبارات حقيقية، ونشر أتابعه حتى يوافق عليه المتجر.</span>
       </p>
       <div class="btns">
         <a class="btn grad" href="https://wa.me/970597074703" target="_blank" rel="noopener">
@@ -360,7 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head rv">
       <span class="kicker"><span lang="en">Selected work</span><span lang="ar">أعمال مختارة</span></span>
       <h2><span lang="en">Real apps, real users</span><span lang="ar">تطبيقات حقيقية لمستخدمين حقيقيين</span></h2>
-      <p><span lang="en">A few of the 20+ projects I've built. Each one designed, coded, tested and shipped.</span><span lang="ar">بعض من أكثر من 20 مشروعًا بنيتها، كل واحد منها صُمّم وبُرمج واختُبر ونُشر.</span></p>
+      <p><span lang="en">A few of the 20+ projects I've built. Open any of them to see its screens and how it is built.</span><span lang="ar">بعض من أكثر من 20 مشروعًا بنيتها، افتح أي واحد لتشاهد شاشاته وكيف بُني.</span></p>
     </div>
 
     <div class="filters rv">
@@ -372,7 +385,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <div class="projects">
 
-      <article class="proj wide rv" data-wide data-k="ai own" style="--c1:#16a34a;--c2:#f59e0b">
+      <article class="proj wide rv" data-wide data-k="ai own" style="--c1:#123f33">
         <div class="stage">
           <div class="badges"><span class="tag ai">AI</span><span class="tag">Google Play</span></div>
           <div class="phones"><img src="assets/img/kamsoura-2.jpg" alt="" loading="lazy"><img src="assets/img/kamsoura-1.jpg" alt="KamSoura" loading="lazy"><img src="assets/img/kamsoura-3.jpg" alt="" loading="lazy"></div>
@@ -385,12 +398,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li><span lang="en">Model chosen after benchmarking Claude, Gemini and OpenAI.</span><span lang="ar">اخترت النموذج بعد مقارنة بين Claude و Gemini و OpenAI.</span></li>
             <li><span lang="en">Meals typed in Arabic dialect, an AI coach, and in-app subscriptions.</span><span lang="ar">تسجيل الوجبات باللهجة العربية، ومدرّب ذكي، واشتراكات داخل التطبيق.</span></li>
           </ul>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Claude API</span><span class="chip">RevenueCat</span><span class="chip">Sentry</span><span class="chip">67 tests · CI</span></div>
-          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.kamsoura" target="_blank" rel="noopener">▶ Google Play</a></div>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Claude API</span><span class="chip">RevenueCat</span><span class="chip">Sentry</span><span class="chip">550+ tests · CI</span></div>
+          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.kamsoura" target="_blank" rel="noopener">▶ Google Play</a><a class="more" href="https://github.com/EzzdeenShamaly/kamsoura-showcase" target="_blank" rel="noopener"><span lang="en">Screens &amp; details</span><span lang="ar">الصور والتفاصيل</span></a></div>
         </div>
       </article>
 
-      <article class="proj rv" data-k="own" style="--c1:#0d9488;--c2:#22d3ee">
+      <article class="proj rv" data-k="own" style="--c1:#0c4f4a">
         <div class="stage">
           <div class="badges"><span class="tag">Google Play</span></div>
           <div class="phones"><img src="assets/img/nazzel-2.jpg" alt="" loading="lazy"><img src="assets/img/nazzel-1.jpg" alt="Nazzel" loading="lazy"><img src="assets/img/nazzel-3.jpg" alt="" loading="lazy"></div>
@@ -401,12 +414,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li><span lang="en">Background downloads with progress notifications and auto pause/resume.</span><span lang="ar">تنزيل في الخلفية مع إشعارات التقدّم، وإيقاف واستئناف تلقائي.</span></li>
             <li><span lang="en">Video and audio merged on the device, with no server.</span><span lang="ar">دمج الصوت والصورة على الجهاز، دون خادم.</span></li>
           </ul>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Clean Architecture</span><span class="chip">30 tests · CI</span></div>
-          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.nazzel" target="_blank" rel="noopener">▶ Google Play</a></div>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Clean Architecture</span><span class="chip">200+ tests · CI</span></div>
+          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.nazzel" target="_blank" rel="noopener">▶ Google Play</a><a class="more" href="https://github.com/EzzdeenShamaly/nazzel-showcase" target="_blank" rel="noopener"><span lang="en">Screens &amp; details</span><span lang="ar">الصور والتفاصيل</span></a></div>
         </div>
       </article>
 
-      <article class="proj rv" data-k="client" style="--c1:#a16207;--c2:#fde68a">
+      <article class="proj rv" data-k="client" style="--c1:#2a2119">
         <div class="stage">
           <div class="badges"><span class="tag"><span lang="en">Client · Saudi Arabia</span><span lang="ar">عميل · السعودية</span></span></div>
           <div class="phones"><img src="assets/img/novamodest-2.jpg" alt="" loading="lazy"><img src="assets/img/novamodest-1.jpg" alt="NovaModest" loading="lazy"><img src="assets/img/novamodest-3.jpg" alt="" loading="lazy"></div>
@@ -417,12 +430,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li><span lang="en">Storefront app plus a Flutter Web admin dashboard for products and orders.</span><span lang="ar">تطبيق المتجر ولوحة تحكم Flutter Web لإدارة المنتجات والطلبات.</span></li>
             <li><span lang="en">Delivered end to end, through to the Google Play release.</span><span lang="ar">سلّمته كاملًا حتى النشر على Google Play.</span></li>
           </ul>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Flutter Web</span><span class="chip">72 tests · CI</span></div>
-          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=com.novamodest.store" target="_blank" rel="noopener">▶ Google Play</a></div>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Flutter Web</span><span class="chip">800+ tests · CI</span></div>
+          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=com.novamodest.store" target="_blank" rel="noopener">▶ Google Play</a><a class="more" href="https://github.com/EzzdeenShamaly/novamodest-showcase" target="_blank" rel="noopener"><span lang="en">Screens &amp; details</span><span lang="ar">الصور والتفاصيل</span></a></div>
         </div>
       </article>
 
-      <article class="proj rv" data-k="own" style="--c1:#e11d48;--c2:#fb923c">
+      <article class="proj rv" data-k="own" style="--c1:#35166f">
         <div class="stage">
           <div class="badges"><span class="tag"><span lang="en">2 apps</span><span lang="ar">تطبيقان</span></span></div>
           <div class="phones"><img src="assets/img/weino-2.jpg" alt="" loading="lazy"><img src="assets/img/weino-1.jpg" alt="Weino" loading="lazy"><img src="assets/img/weino-3.jpg" alt="" loading="lazy"></div>
@@ -433,12 +446,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li><span lang="en">Two apps in one monorepo with shared packages.</span><span lang="ar">تطبيقان في مستودع واحد بحزم مشتركة.</span></li>
             <li><span lang="en">Live driver location on a map, plus a demo restaurant and driver that complete orders automatically.</span><span lang="ar">تتبّع موقع السائق مباشرة، ومطعم وسائق تجريبيان يُكملان الطلبات تلقائيًا.</span></li>
           </ul>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Supabase</span><span class="chip">MapLibre</span><span class="chip">CI</span></div>
-          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.weino.driver" target="_blank" rel="noopener">▶ Google Play</a></div>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Supabase</span><span class="chip">MapLibre</span><span class="chip">150+ tests · CI</span></div>
+          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.weino.driver" target="_blank" rel="noopener">▶ Google Play</a><a class="more" href="https://github.com/EzzdeenShamaly/weino-showcase" target="_blank" rel="noopener"><span lang="en">Screens &amp; details</span><span lang="ar">الصور والتفاصيل</span></a></div>
         </div>
       </article>
 
-      <article class="proj rv" data-k="ai own" style="--c1:#2563eb;--c2:#a78bfa">
+      <article class="proj rv" data-k="ai own" style="--c1:#23277a">
         <div class="stage">
           <div class="badges"><span class="tag">Google Play</span></div>
           <div class="phones"><img src="assets/img/englizyati-2.jpg" alt="" loading="lazy"><img src="assets/img/englizyati-1.jpg" alt="Englizyati" loading="lazy"><img src="assets/img/englizyati-3.jpg" alt="" loading="lazy"></div>
@@ -449,12 +462,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <li><span lang="en">Speak and get corrected: speech-to-text and voice (OpenAI) with Claude-driven conversation.</span><span lang="ar">تحدّث واحصل على التصحيح: تحويل الكلام لنص وصوت (OpenAI)، ومحادثة يقودها Claude.</span></li>
             <li><span lang="en">Offline-first progress and crash reporting.</span><span lang="ar">حفظ التقدّم دون اتصال، ومراقبة الأعطال.</span></li>
           </ul>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Drift</span><span class="chip">OpenAI</span><span class="chip">65 tests · CI</span></div>
-          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.englizyati" target="_blank" rel="noopener">▶ Google Play</a></div>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Drift</span><span class="chip">OpenAI</span><span class="chip">500+ tests · CI</span></div>
+          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.englizyati" target="_blank" rel="noopener">▶ Google Play</a><a class="more" href="https://github.com/EzzdeenShamaly/englizyati-showcase" target="_blank" rel="noopener"><span lang="en">Screens &amp; details</span><span lang="ar">الصور والتفاصيل</span></a></div>
         </div>
       </article>
 
-      <article class="proj rv" data-k="own" style="--c1:#1e293b;--c2:#f59e0b">
+      <article class="proj rv" data-k="own" style="--c1:#141b26">
         <div class="stage">
           <div class="badges"><span class="tag">Bluetooth LE</span></div>
           <div class="phones"><img src="assets/img/dhaw-2.jpg" alt="" loading="lazy"><img src="assets/img/dhaw-1.jpg" alt="Dhaw" loading="lazy"><img src="assets/img/dhaw-3.jpg" alt="" loading="lazy"></div>
@@ -462,15 +475,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="body">
           <div class="ph"><div class="icon"><img src="assets/img/dhaw-icon.png" alt="" width="52" height="52"></div><div><h3><span lang="en">Dhaw</span><span lang="ar">ضو</span></h3><div class="what"><span lang="en">Solar battery monitor</span><span lang="ar">مراقبة بطاريات الطاقة الشمسية</span></div></div></div>
           <ul>
-            <li><span lang="en">Connects to a real battery over Bluetooth LE, with alerts and history.</span><span lang="ar">يتصل ببطارية حقيقية عبر Bluetooth LE، مع تنبيهات وسجل.</span></li>
+            <li><span lang="en">Reads the battery's board over Bluetooth LE, with alerts, history and a simulated battery to try it.</span><span lang="ar">يقرأ لوحة البطارية عبر Bluetooth LE، مع تنبيهات وسجل وبطارية محاكاة للتجربة.</span></li>
             <li><span lang="en">Built for a real local need: homes running on solar power.</span><span lang="ar">مبني لحاجة محلية حقيقية: البيوت التي تعتمد على الطاقة الشمسية.</span></li>
           </ul>
-          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Drift</span><span class="chip">Bluetooth LE</span><span class="chip">45 tests</span></div>
-          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.dhaw" target="_blank" rel="noopener">▶ Google Play</a></div>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Riverpod</span><span class="chip">Drift</span><span class="chip">Bluetooth LE</span><span class="chip">250+ tests · CI</span></div>
+          <div class="foot"><a class="store" href="https://play.google.com/store/apps/details?id=app.dhaw" target="_blank" rel="noopener">▶ Google Play</a><a class="more" href="https://github.com/EzzdeenShamaly/dhaw-showcase" target="_blank" rel="noopener"><span lang="en">Screens &amp; details</span><span lang="ar">الصور والتفاصيل</span></a></div>
         </div>
       </article>
 
-      <article class="proj rv" data-k="client" style="--c1:#047857;--c2:#5eead4">
+      <article class="proj rv" data-k="client" style="--c1:#163a30">
         <div class="stage">
           <div class="badges"><span class="tag"><span lang="en">Client · team project</span><span lang="ar">عميل · مشروع فريق</span></span></div>
           <div class="phones"><img src="assets/img/wasiati-2.jpg" alt="" loading="lazy"><img src="assets/img/wasiati-1.jpg" alt="Wasiati" loading="lazy"><img src="assets/img/wasiati-3.jpg" alt="" loading="lazy"></div>
@@ -486,7 +499,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
       </article>
 
-      <article class="proj rv" data-k="own" style="--c1:#4c1d95;--c2:#22d3ee">
+      <article class="proj rv" data-k="own" style="--c1:#1b1f3f">
         <div class="stage">
           <div class="badges"><span class="tag soon"><span lang="en">Coming soon</span><span lang="ar">قريبًا</span></span></div>
           <div class="phones"><img src="assets/img/tahaddi-2.jpg" alt="" loading="lazy"><img src="assets/img/tahaddi-1.jpg" alt="Tahaddi" loading="lazy"><img src="assets/img/tahaddi-3.jpg" alt="" loading="lazy"></div>
@@ -501,7 +514,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
       </article>
 
-      <article class="proj rv" data-k="client" style="--c1:#db2777;--c2:#fbcfe8">
+      <article class="proj rv" data-k="client" style="--c1:#5b2440">
         <div class="stage">
           <div class="badges"><span class="tag soon"><span lang="en">Coming soon</span><span lang="ar">قريبًا</span></span></div>
           <div class="glyph">F</div>
@@ -510,7 +523,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="ph"><div class="icon" style="color:#db2777;background:#fdf2f8">F</div><div><h3><span lang="en">Floria</span><span lang="ar">فلوريا</span></h3><div class="what"><span lang="en">Accounting system for a retail shop</span><span lang="ar">نظام حسابات لمحل تجاري</span></div></div></div>
           <ul>
             <li><span lang="en">Sales, expenses, inventory, debts and partner accounts.</span><span lang="ar">المبيعات والمصاريف والجرد والديون وحسابات الشركاء.</span></li>
-            <li><span lang="en">Built for a real shop that uses it every day.</span><span lang="ar">مبني لمحل حقيقي يستخدمه كل يوم.</span></li>
+            <li><span lang="en">Built around the daily work of a real shop.</span><span lang="ar">مبني على احتياجات محل حقيقي وشغله اليومي.</span></li>
           </ul>
           <div class="foot"><span class="note"><span lang="en">In review on Google Play</span><span lang="ar">قيد المراجعة على Google Play</span></span></div>
         </div>
@@ -535,6 +548,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="me" style="padding-bottom:20px">
+  <div class="wrap me">
+    <div class="rv">
+      <span class="kicker"><span lang="en">About me</span><span lang="ar">من أنا</span></span>
+      <h2><span lang="en">One person, from the idea to the store</span><span lang="ar">شخص واحد معك، من الفكرة حتى المتجر</span></h2>
+    </div>
+    <div class="txt rv">
+      <p><span lang="en">I'm Ezzdeen, a Flutter developer from Gaza. I have worked with Flutter since 2023, as a freelancer and in a full-time job, and I have published more than 200 apps for clients on Google Play and the App Store.</span><span lang="ar">أنا عزالدين، مطوّر Flutter من غزة. أعمل بـ Flutter منذ 2023، مستقلًا وبدوام كامل، ونشرت أكثر من 200 تطبيق لعملاء على Google Play و App Store.</span></p>
+      <p><span lang="en">Publishing that many apps taught me what stores reject and why, so I plan for the release from the first week. I also build my own products, and I look after them once people use them.</span><span lang="ar">نشر هذا العدد علّمني ما الذي ترفضه المتاجر ولماذا، لذلك أحسب حساب النشر من أول أسبوع. وأبني منتجاتي الخاصة أيضًا، وأتابعها بعد أن يستخدمها الناس.</span></p>
+      <dl class="facts">
+        <div><dt><span lang="en">Location</span><span lang="ar">المكان</span></dt><dd><span lang="en">Gaza, working remotely</span><span lang="ar">غزة، والعمل عن بُعد</span></dd></div>
+        <div><dt><span lang="en">Languages</span><span lang="ar">اللغات</span></dt><dd><span lang="en">Arabic (native), English (basic)</span><span lang="ar">العربية (الأم)، الإنجليزية (أساسية)</span></dd></div>
+        <div><dt><span lang="en">Open to</span><span lang="ar">متاح لـ</span></dt><dd><span lang="en">Freelance projects and remote roles</span><span lang="ar">مشاريع حرة ووظائف عن بُعد</span></dd></div>
+        <div><dt><span lang="en">Studying</span><span lang="ar">الدراسة</span></dt><dd><span lang="en">Mobile app development, UCAS, 2027</span><span lang="ar">تطوير تطبيقات الهواتف، UCAS، 2027</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap">
     <div class="sec-head rv">
@@ -554,15 +586,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="sk"><b><span lang="en">Mobile &amp; architecture</span><span lang="ar">التطبيقات والهيكلة</span></b><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Flutter Web</span><span class="chip">Clean Architecture</span><span class="chip">SOLID</span><span class="chip">BLoC</span><span class="chip">Riverpod</span><span class="chip">go_router</span></div></div>
         <div class="sk"><b><span lang="en">Backend &amp; AI</span><span lang="ar">الخوادم والذكاء الاصطناعي</span></b><div class="chips"><span class="chip">Supabase</span><span class="chip">Firebase</span><span class="chip">REST · Dio</span><span class="chip">Drift</span><span class="chip">Claude API</span><span class="chip">OpenAI</span></div></div>
         <div class="sk"><b><span lang="en">Integrations &amp; quality</span><span lang="ar">التكاملات والجودة</span></b><div class="chips"><span class="chip">Stripe</span><span class="chip">RevenueCat</span><span class="chip">Passkeys</span><span class="chip">MapLibre</span><span class="chip">Bluetooth LE</span><span class="chip">Tests · CI</span><span class="chip">Sentry</span></div></div>
-        <div class="sk"><b><span lang="en">Certifications</span><span lang="ar">الشهادات</span></b>
-          <div class="certs">
-            <div class="cert"><span class="ic">A</span><div>Building with the Claude API<small>Anthropic</small></div></div>
+      </div>
+    </div>
+        <div class="panel sk rv" style="margin:28px 0 0"><b><span lang="en">Certifications</span><span lang="ar">الشهادات</span></b>
+          <div class="certs row">
+            <div class="cert"><span class="ic">A</span><div>Claude with the Anthropic API<small>Anthropic</small></div></div>
             <div class="cert"><span class="ic">A</span><div>Claude Code 101<small>Anthropic</small></div></div>
             <div class="cert"><span class="ic" style="background:var(--soft);color:#0f766e">F</span><div><span lang="en">Flutter Master Course · 70h</span><span lang="ar">دورة Flutter الشاملة · 70 ساعة</span><small><span lang="en">+ Clean Architecture &amp; SOLID · 20h</span><span lang="ar">+ Clean Architecture و SOLID · 20 ساعة</span></small></div></div>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 </section>
 
